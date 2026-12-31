@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@theme {
+  --color-saffron: #d97706;
+  --color-maroon: #7f1d1d;
+  --color-cream: #fff9f0;
+  --color-gold: #c5a253;
+  --color-ink: #292524;
+  /* Derived from the maroon: the unlit floor of the hero, header and footer. */
+  --color-night: #2b0c0a;
+  /* Derived from the cream: panels and rules on cream. */
+  --color-sand: #f6ead6;
+  --color-line: #e2d1b3;
+  --color-soft: #6b5f57;
+
+  --font-display: var(--font-eczar), serif;
+  --font-sans: var(--font-mukta), sans-serif;
+
+  --text-hero: clamp(2.75rem, 1.6rem + 4.6vw, 5.75rem);
+  --text-title: clamp(2.1rem, 1.5rem + 2.5vw, 3.6rem);
+  --text-head: clamp(1.45rem, 1.25rem + 0.8vw, 2rem);
+}
+
+@layer base {
+  html {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    scroll-padding-top: 5rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  :lang(ne) {
+    --font-display: var(--font-martel), serif;
+  }
+  /* Devanagari vowel signs sit above and below the line and clip at Latin leading. */
+  :lang(ne) :is(h1, h2, h3) {
+    font-weight: 800;
+    line-height: 1.4;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a,
+  button,
+  summary,
+  label:has(input, select) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-saffron);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  progress {
+    appearance: none;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--color-line);
+  }
+  progress::-webkit-progress-bar {
+    background: var(--color-line);
+  }
+  progress::-webkit-progress-value {
+    background: var(--color-saffron);
+    transition: width 0.3s;
+  }
+  progress::-moz-progress-bar {
+    background: var(--color-saffron);
+  }
+  .wrap {
+    width: min(100% - 2.5rem, 78rem);
+    margin-inline: auto;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.9rem;
+    padding: 0.55rem 1.35rem;
+    border-radius: 0.4rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    transition: background-color 0.15s;
+  }
+  .btn-primary {
+    background: var(--color-saffron);
+    color: var(--color-night);
+  }
+  .btn-primary:hover {
+    background: #ea8a17;
+  }
+  .btn-dark {
+    background: var(--color-maroon);
+    color: var(--color-cream);
+  }
+  .btn-dark:hover {
+    background: #651515;
+  }
+  .btn-line {
+    border: 1.5px solid currentColor;
+  }
+  .btn-line:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+  .link {
+    color: var(--color-maroon);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.25em;
+  }
+  .link:hover {
+    text-decoration-thickness: 3px;
+  }
+  .field {
+    display: grid;
+    gap: 0.3rem;
+    font-weight: 600;
+  }
+  .field :is(input, select, textarea) {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.5rem 0.8rem;
+    border: 1.5px solid #b39f7c;
+    border-radius: 0.4rem;
+    background: #fff;
+    font-weight: 400;
+    color: var(--color-ink);
+  }
+  .field :is(input, select, textarea):user-invalid {
+    border-color: #b91c1c;
+  }
+}
+
+/* Logo animation. Without the animations every part rests as the finished logo. */
+.logo-motion {
+  .lm-priest {
+    opacity: 0;
+  }
+  .lm-head {
+    transform-origin: 627px 600px;
+  }
+  .lm-left,
+  .lm-right {
+    transform-origin: 627px 900px;
+  }
+  .lm-light,
+  .lm-flame {
+    transform-origin: 256px 180px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lm-zoom {
+      animation: lm-zoom 4.5s ease-in-out both;
+    }
+    .lm-priest {
+      animation: lm-priest 4.5s both;
+    }
+    .lm-left {
+      animation: lm-left 4.5s ease-in-out both;
+    }
+    .lm-right {
+      animation: lm-right 4.5s ease-in-out both;
+    }
+    .lm-head {
+      animation: lm-bow 4.5s ease-in-out both;
+    }
+    .lm-face {
+      animation: lm-face 4.5s both;
+    }
+    .lm-bowl {
+      animation: lm-bowl 4.5s ease-in-out both;
+    }
+    .lm-light {
+      animation: lm-light 4.5s ease-out both;
+    }
+    .lm-flame {
+      animation: lm-flame 0.6s ease-in-out 8 alternate both;
+    }
+    &:hover .lm-flame {
+      animation-iteration-count: infinite;
+    }
+  }
+}
+/* Opens wide enough to show his folded hands, then closes in on the head. */
+@keyframes lm-zoom {
+  0%, 48% { transform: translate(256px, 139px) scale(0.714) translate(-256px, -292px); }
+  68%, 100% { transform: translate(256px, 292px) scale(1) translate(-256px, -292px); }
+}
+@keyframes lm-priest {
+  0% { opacity: 0; }
+  7%, 50% { opacity: 1; }
+  62%, 100% { opacity: 0; }
+}
+@keyframes lm-left {
+  0%, 9% { transform: translate(-64px, 26px) rotate(-13deg); }
+  22%, 100% { transform: none; }
+}
+@keyframes lm-right {
+  0%, 9% { transform: translate(64px, 26px) rotate(13deg); }
+  22%, 100% { transform: none; }
+}
+@keyframes lm-bow {
+  0%, 22% { transform: none; }
+  31%, 36% { transform: translateY(26px) scaleY(0.95); }
+  46%, 100% { transform: none; }
+}
+@keyframes lm-face {
+  0%, 50% { opacity: 0; }
+  60%, 100% { opacity: 1; }
+}
+/* The shawl closes around him from the base up to the tips. Positions count from the corner of the bowl. */
+@keyframes lm-bowl {
+  0%, 52% { clip-path: circle(0 at 220px 210px); }
+  74%, 100% { clip-path: circle(310px at 220px 210px); }
+}
+@keyframes lm-light {
+  0%, 72% { transform: scale(0); }
+  82% { transform: scale(1.18); }
+  90%, 100% { transform: scale(1); }
+}
+@keyframes lm-flame {
+  from { transform: none; }
+  to { transform: scale(0.94, 1.07) skewX(1.5deg); }
+}
